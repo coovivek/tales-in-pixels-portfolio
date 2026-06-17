@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tales in Pixels | Vivek's Photography & Visual Storytelling</title>
+    <style>
+        :root {
+            --bg: #1a1a1a;
+            --text: #e0e0e0;
+            --accent: #ffffff;
+            --concrete: #b0b0b0;
+            --raw: #4d4d4d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.2;
+            overflow-x: hidden;
+        }
+
+        .concrete-texture {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(26, 26, 26, 0.92), rgba(26, 26, 26, 0.92)),
+                        url('https://www.transparenttextures.com/patterns/concrete-wall.png');
+            z-index: -1;
+        }
+
+        header {
+            padding: 2rem;
+            border-bottom: 2px solid var(--accent);
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: -2px;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        section {
+            padding: 4rem 2rem;
+            border-bottom: 1px solid var(--raw);
+        }
+
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            background: url('https://images.unsplash.com/photo-1518005020481-a78a88a7505a?q=80&w=2000') no-repeat center center;
+            background-size: cover;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding-bottom: 2rem;
+        }
+
+        .hero-title {
+            font-size: 12vw;
+            line-height: 0.8;
+            text-transform: uppercase;
+            font-weight: 950;
+            color: var(--accent);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            border: 2px solid var(--accent);
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            background: var(--raw);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(100%);
+            transition: filter 0.5s ease;
+        }
+
+        .project-card:hover img {
+            filter: grayscale(0%);
+        }
+
+        .project-info {
+            padding: 1rem;
+            background: var(--accent);
+            color: var(--bg);
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .ai-section {
+            background: var(--text);
+            color: var(--bg);
+        }
+
+        .ai-section h2 {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .ai-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .ai-image-container {
+            border: 10px solid var(--bg);
+        }
+
+        .ai-image-container img {
+            width: 100%;
+            display: block;
+        }
+
+        footer {
+            padding: 4rem 2rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.5rem; }
+            .hero-title { font-size: 15vw; }
+            .ai-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="concrete-texture"></div>
+    
+    <header>
+        <h1>Tales in Pixels</h1>
+        <nav>
+            <a href="#portfolio">Work</a>
+            <a href="#ai">AI Synth</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-title">Visual<br>Story</div>
+            </div>
+        </section>
+
+        <section id="portfolio">
+            <h2>Photography Portfolio</h2>
+            <div class="grid">
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1000" alt="Urban Architecture">
+                    <div class="project-info">Structure // 001</div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1511447333015-45b65e60f6d5?q=80&w=1000" alt="Light & Shadow">
+                    <div class="project-info">Void // 002</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ai" class="ai-section">
+            <h2>AI + Visuals</h2>
+            <div class="ai-grid">
+                <div class="ai-content">
+                    <p style="font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem;">
+                        Merging traditional visual storytelling with generative precision. Enhanced product imagery for a raw, concrete world.
+                    </p>
+                    <div class="ai-image-container">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1000" alt="AI Tech">
+                    </div>
+                </div>
+                <div class="ai-content">
+                    <div class="ai-image-container" style="margin-top: 4rem;">
+                        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1000" alt="Web Layout">
+                    </div>
+                    <p style="font-size: 1rem; margin-top: 2rem; border-left: 4px solid var(--bg); padding-left: 1rem;">
+                        Clean layout execution. Raw aesthetic. Minimal friction.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 TALES IN PIXELS / VIVEK
+    </footer>
+</body>
+</html>
